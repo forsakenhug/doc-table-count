@@ -11,8 +11,10 @@ def visible(lines):
         if fence:
             if opening and opening[1][0] == fence[0] and len(opening[1]) >= len(fence) and not opening[2].strip():
                 fence = None
+            yield ''
         elif opening:
             fence = opening[1]
+            yield ''
         else:
             yield line
 
@@ -81,4 +83,3 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
-
